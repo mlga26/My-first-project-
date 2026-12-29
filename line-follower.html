@@ -70,7 +70,7 @@ $('routeImage').onchange=e=>{const file=e.target.files?.[0];if(!file)return;if(r
 $('routeCanvas').onclick=e=>{if(!routeImage)return;const c=$('routeCanvas'),r=c.getBoundingClientRect();addCheckpoint({x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height});};
 $('sendRoute').onclick=()=>{if(!route.length){log('Belum ada checkpoint untuk dikirim','err');return;}send('PLAN='+route.map(c=>c.a+String(c.v)).join(','));};
 try{const saved=JSON.parse(localStorage.getItem('linebot_route')||'[]');if(Array.isArray(saved))route=saved.slice(0,20).filter(x=>x&&typeof x==='object'&&['L','K','R','S'].includes(x.a));}catch{}
-renderRoute();buildPid();buildSensorOptions();renderSensors(sensorValues);setConnection(false);setRunning(false);
+renderRoute();buildPid();buildSensorOptions();renderSensors(sensorValues, false);setConnection(false);setRunning(false);
 $('clearLog').onclick=()=>{$('log').replaceChildren();logs=[];$('logCount').textContent='0 events';};
 $('exportLog').onclick=()=>{const content=logs.map(x=>`[${x.time}] ${x.message}`).join('\n');const blob=new Blob([content],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='linebot-system-log.txt';a.click();URL.revokeObjectURL(url);};
 if('serial'in navigator)navigator.serial.addEventListener('disconnect',()=>{if(port)disconnect();});
